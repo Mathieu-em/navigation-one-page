@@ -11,9 +11,14 @@ let currentIndex = 0;
 function movePill(targetLink) {
   if (!targetLink) return;
 
-  pill.style.width = `${targetLink.offsetWidth}px`;
-  pill.style.height = `${targetLink.offsetHeight}px`;
-  pill.style.transform = `translate(${targetLink.offsetLeft}px, ${targetLink.offsetTop}px)`;
+  const targetRect = targetLink.getBoundingClientRect();
+  const menuRect = menu.getBoundingClientRect();
+
+  pill.style.width = `${targetRect.width}px`;
+  pill.style.height = `${targetRect.height}px`;
+  pill.style.left = `${targetRect.left - menuRect.left}px`;
+  pill.style.top = `${targetRect.top - menuRect.top}px`;
+  pill.style.transform = 'none';
 
   navLinks.forEach(link => link.classList.remove('has-pill'));
   targetLink.classList.add('has-pill');
