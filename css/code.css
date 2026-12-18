@@ -1,0 +1,195 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+/* Barre de navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-link {
+  display: block;
+  padding: 10px 20px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+/* Le lien actif reste jaune quand la pill est ailleurs, et noir quand la pill est dessous */
+.nav-link.active {
+  color: #FFD700;
+}
+
+.nav-link.has-pill {
+  color: #1a1a1a;
+}
+
+/* Fond glissant jaune */
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #FFD700;
+  border-radius: 50px;
+  z-index: 1;
+  transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+  pointer-events: none;
+}
+
+/* Sections plein écran */
+section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+}
+
+#section1 { background-color: #3498db; }
+#section2 { background-color: #e74c3c; }
+#section3 { background-color: #2ecc71; }
+#section4 { background-color: #9b59b6; }
+
+/* Indicateurs à droite */
+.indicators {
+  position: fixed;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 900;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.dot.active {
+  background-color: #FFD700;
+  transform: scale(1.3);
+}
+
+/* Bouton burger (masqué sur ordinateur) */
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1100;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.burger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+/* Version mobile (<= 700px) */
+@media (max-width: 700px) {
+  .navbar {
+    justify-content: flex-end;
+    padding-right: 20px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  /* Animation du burger en croix */
+  body.menu-open .burger {
+    background-color: #FFD700;
+  }
+
+  body.menu-open .burger span {
+    background-color: #1a1a1a;
+  }
+
+  body.menu-open .burger span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  body.menu-open .burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  body.menu-open .burger span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  /* Menu plein écran avec révélation en cercle */
+  .menu {
+    position: fixed;
+    inset: 0;
+    background-color: #1a1d24;
+    justify-content: center;
+    align-items: center;
+    clip-path: circle(0% at calc(100% - 42px) 35px);
+    transition: clip-path 0.5s ease-in-out;
+  }
+
+  body.menu-open .menu {
+    clip-path: circle(150% at calc(100% - 42px) 35px);
+  }
+
+  .menu ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-link {
+    font-size: 1.5rem;
+    padding: 12px 30px;
+  }
+}
